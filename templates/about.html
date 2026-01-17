@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}About Us - Bella Cucina{% endblock %}
+
+{% block content %}
+<div class="page-header"
+    style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://w0.peakpx.com/wallpaper/1019/191/HD-wallpaper-restaurant-and-bar-with-gorgeous-view-city-restaurant-view-bar.jpg'); min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background-size: cover; background-position: center; color: white;">
+    <h1 class="hero-title">Our Story</h1>
+    <p class="hero-subtitle">A journey of flavor and tradition</p>
+</div>
+
+<section class="about-section" style="background: var(--white); color: var(--text-primary);">
+    <div class="container">
+        <div class="about-content" style="max-width: 800px; margin: 0 auto; text-align: center;">
+            <h2 class="section-title" style="color: var(--primary-dark);">Who We Are</h2>
+            <p class="about-text" style="color: var(--text-secondary); margin-bottom: 3rem;">
+                At Bella Cucina, we believe that great food brings people together.
+                Our journey began in 2009 with a simple mission: to serve authentic Italian cuisine
+                made with love. What started as a small family kitchen has grown into a
+                beloved destination for food lovers.
+            </p>
+            <p class="about-text" style="color: var(--text-secondary);">
+                Our chefs combine traditional recipes handed down through generations with modern culinary techniques
+                to create unforgettable dining experiences. Every dish is prepared with
+                passion, using only the freshest locally-sourced ingredients.
+            </p>
+
+            <div class="about-stats">
+                <div class="stat-item" style="background: var(--light-gray); border-color: transparent;">
+                    <h3>15+</h3>
+                    <p style="color: var(--text-secondary);">Years of Excellence</p>
+                </div>
+                <div class="stat-item" style="background: var(--light-gray); border-color: transparent;">
+                    <h3>50+</h3>
+                    <p style="color: var(--text-secondary);">Signature Dishes</p>
+                </div>
+                <div class="stat-item" style="background: var(--light-gray); border-color: transparent;">
+                    <h3>10K+</h3>
+                    <p style="color: var(--text-secondary);">Happy Customers</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

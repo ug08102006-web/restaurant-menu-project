@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us - Bella Cucina{% endblock %}
+
+{% block content %}
+<div class="page-header"
+    style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1920&q=80'); min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background-size: cover; background-position: center; color: white;">
+    <h1 class="hero-title" style="font-size: 4rem; margin-bottom: 1rem;">Get in Touch</h1>
+    <p class="hero-subtitle" style="font-size: 1.5rem;">We'd love to hear from you</p>
+</div>
+
+<section class="contact-section">
+    <div class="container">
+        <div class="contact-wrapper">
+            <!-- Contact Form -->
+            <div class="contact-form-container">
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="your.email@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+1 (555) 123-4567">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <select id="subject" name="subject" required>
+                            <option value="">Select a subject</option>
+                            <option value="reservation">Table Reservation</option>
+                            <option value="catering">Catering Services</option>
+                            <option value="feedback">Feedback</option>
+                            <option value="other">Other Inquiry</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" placeholder="Tell us how we can help you..."
+                            required></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="contact-info-container">
+                <div class="contact-info-card">
+                    <div class="info-icon">📍</div>
+                    <h4>Visit Us</h4>
+                    <p>123 Gourmet Street<br>Food City, FC 12345</p>
+                </div>
+
+                <div class="contact-info-card">
+                    <div class="info-icon">📞</div>
+                    <h4>Call Us</h4>
+                    <p>(555) 123-4567<br>(555) 987-6543</p>
+                </div>
+
+                <div class="contact-info-card">
+                    <div class="info-icon">✉️</div>
+                    <h4>Email Us</h4>
+                    <p>info@bellacucina.com<br>reservations@bellacucina.com</p>
+                </div>
+
+                <div class="contact-info-card">
+                    <div class="info-icon">🕒</div>
+                    <h4>Opening Hours</h4>
+                    <p>Mon-Fri: 11:00 AM - 10:00 PM<br>Sat-Sun: 10:00 AM - 11:00 PM</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Contact form submission (UI only)
+    const contactForm = document.getElementById('contactForm');
+    if (contactForm) {
+        contactForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            // Show success message
+            const submitBtn = this.querySelector('.submit-btn');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Message Sent! ✓';
+            submitBtn.style.backgroundColor = '#27ae60';
+
+            // Reset form after 2 seconds
+            setTimeout(() => {
+                contactForm.reset();
+                submitBtn.textContent = originalText;
+                submitBtn.style.backgroundColor = '';
+            }, 2000);
+        });
+    }
+</script>
+{% endblock %}

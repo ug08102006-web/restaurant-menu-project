@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Bella Cucina{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<header class="hero">
+    <div class="hero-bg-image"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <h1 class="hero-title">Welcome to Bella Cucina</h1>
+        <p class="hero-subtitle">Experience culinary excellence with every bite</p>
+        <div class="hero-buttons">
+            <a href="{{ url_for('menu') }}" class="cta-button">View Full Menu</a>
+            <a href="{{ url_for('contact') }}" class="cta-button secondary-btn"
+                style="margin-left: 15px; background: transparent; border: 2px solid white;">Book a Table</a>
+        </div>
+    </div>
+</header>
+
+<!-- Featured Section (Mini Preview) -->
+<section class="section-padding" style="padding: 4rem 0; background: var(--white); text-align: center;">
+    <div class="container">
+        <h2 class="section-title">Authentic Flavors</h2>
+        <p class="section-subtitle">Discover the taste of Italy in every dish we serve.</p>
+
+        <div style="display: flex; gap: 2rem; justify-content: center; margin-top: 3rem; flex-wrap: wrap;">
+            <div
+                style="flex: 1; min-width: 300px; padding: 2rem; box-shadow: var(--shadow-sm); border-radius: var(--radius-md);">
+                <h3>Fresh Ingredients</h3>
+                <p>We source only the finest local ingredients for our dishes.</p>
+            </div>
+            <div
+                style="flex: 1; min-width: 300px; padding: 2rem; box-shadow: var(--shadow-sm); border-radius: var(--radius-md);">
+                <h3>Master Chefs</h3>
+                <p>Our culinary team brings years of experience to your table.</p>
+            </div>
+            <div
+                style="flex: 1; min-width: 300px; padding: 2rem; box-shadow: var(--shadow-sm); border-radius: var(--radius-md);">
+                <h3>Cozy Ambiance</h3>
+                <p>Enjoy your meal in our warm and welcoming atmosphere.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Your Cart - Bella Cucina{% endblock %}
+
+{% block content %}
+<div class="page-header"
+    style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1550966871-3ed3c47e2ce2?auto=format&fit=crop&w=1920&q=80'); min-height: 40vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background-size: cover; background-position: center; color: white;">
+    <h1 style="font-size: 3rem; margin-bottom: 1rem;">Your Shopping Cart</h1>
+</div>
+
+<div class="container" style="padding: 4rem 1rem; min-height: 400px;">
+    {% if cart %}
+    <div class="cart-table-container"
+        style="background: white; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); overflow: hidden; margin-bottom: 2rem;">
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead style="background: var(--primary-color); color: white;">
+                <tr>
+                    <th style="padding: 1rem; text-align: left;">Item</th>
+                    <th style="padding: 1rem; text-align: right;">Price</th>
+                    <th style="padding: 1rem; text-align: center;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in cart %}
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td style="padding: 1rem;">
+                        <h4 style="margin: 0; color: var(--text-primary);">{{ item.name }}</h4>
+                    </td>
+                    <td style="padding: 1rem; text-align: right; font-weight: bold; color: var(--primary-dark);">
+                        {{ item.price }}
+                    </td>
+                    <td style="padding: 1rem; text-align: center;">
+                        <a href="{{ url_for('remove_item', index=loop.index0) }}"
+                            style="color: #e74c3c; text-decoration: none; font-weight: bold; padding: 5px 10px; border: 1px solid #e74c3c; border-radius: 5px; transition: all 0.3s;"
+                            onmouseover="this.style.backgroundColor='#e74c3c'; this.style.color='white';"
+                            onmouseout="this.style.backgroundColor='transparent'; this.style.color='#e74c3c';">
+                            Remove
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="cart-summary"
+        style="text-align: right; background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+        <h3 style="margin-bottom: 1rem; color: var(--text-primary);">Order Total: <span
+                style="color: var(--primary-color); font-size: 2rem;">${{ "%.2f"|format(total) }}</span></h3>
+
+        <div class="cart-actions" style="display: flex; gap: 1rem; justify-content: flex-end; margin-top: 1.5rem;">
+            <a href="{{ url_for('clear_cart') }}" class="cta-button"
+                style="background: #e74c3c; font-size: 1rem; padding: 0.8rem 1.5rem;">
+                Clear Cart
+            </a>
+            <a href="{{ url_for('place_order') }}" class="cta-button" style="font-size: 1rem; padding: 0.8rem 2rem;">
+                Place Order
+            </a>
+        </div>
+
+        <div style="margin-top: 1rem;">
+            <a href="{{ url_for('menu') }}" style="color: var(--text-secondary); text-decoration: none;">&larr; Continue
+                Shopping</a>
+        </div>
+    </div>
+
+    {% else %}
+    <div style="text-align: center; padding: 3rem;">
+        <h2>Your cart is empty 🛒</h2>
+        <p style="color: var(--text-secondary); margin: 1rem 0 2rem;">Looks like you haven't added any delicious dishes
+            yet.</p>
+        <a href="{{ url_for('menu') }}" class="cta-button">Go to Menu</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

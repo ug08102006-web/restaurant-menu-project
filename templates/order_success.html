@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Order Successful - Bella Cucina{% endblock %}
+
+{% block content %}
+<div class="container"
+    style="padding: 6rem 1rem; text-align: center; min-height: 60vh; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+    <div
+        style="background: white; padding: 3rem; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); max-width: 600px; width: 100%;">
+        <div style="font-size: 5rem; margin-bottom: 1rem;">🎉</div>
+        <h1 style="color: var(--primary-color); margin-bottom: 1rem;">Order Placed Successfully!</h1>
+        <p style="color: var(--text-secondary); font-size: 1.2rem; margin-bottom: 2rem;">
+            Thank you for dining with Bella Cucina. Your order has been received and is being prepared with love.
+        </p>
+        <div style="background: #f9f9f9; padding: 1.5rem; border-radius: 10px; margin-bottom: 2rem;">
+            <p style="margin: 0; font-weight: bold;">Order #{{ range(1000, 9999) | random }}</p>
+            <p style="margin: 0.5rem 0 0; color: var(--text-light); font-size: 0.9rem;">Estimated wait time: 30 minutes
+            </p>
+        </div>
+        <a href="{{ url_for('home') }}" class="cta-button">Back to Home</a>
+    </div>
+</div>
+{% endblock %}
